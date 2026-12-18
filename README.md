@@ -1,2 +1,3 @@
-# kopod
-kyla's cs portfolio (coming soon) :O
+# Kyla Penamante — portfolio
+
+Biomedical engineering @ USC. Live at https://penamantek.github.io/kopod/

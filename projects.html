@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Projects | Kyla Penamante</title>
+  <meta name="description" content="Projects by Kyla Penamante: sports biomechanics, assistive robotics research, neuron simulation and web builds." />
+  <meta name="theme-color" content="#2a2119" />
+  <link rel="icon" href="assets/kyla.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=17" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav glass" aria-label="Main">
+    <a class="nav-name" href="./">Kyla</a>
+    <a href="about.html">About</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="assets/kyla-penamante-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <main class="page" id="main">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p>Sports biomechanics, assistive robotics and the tools I've built along the way.</p>
+    </header>
+
+    <section class="section" aria-label="Current projects">
+      <article class="project glass" id="meckanic">
+        <div class="meta">
+          <span class="when">Summer 2026 – now</span>
+          <span>Founder and developer</span>
+          <ul class="chips"><li>Python</li><li>MediaPipe</li><li>ESP32-S3</li><li>MQTT</li></ul>
+        </div>
+        <div>
+          <h3>Meckanic</h3>
+          <p class="sub">Accessible sports performance analysis and coaching cues</p>
+          <ul>
+            <li>Automates form assessment for barbell squats and sprint mechanics using MediaPipe pose detection on recorded athlete video, now used by athletes at Top Level Athletes gym.</li>
+            <li>Measures knee angles, torso lean, step count and squat depth to generate coaching cues on strengths and form corrections.</li>
+            <li>Includes an ESP32-S3 wearable node that streams data over MQTT for real-time form feedback.</li>
+            <li>Built so athletes can analyze performance quantitatively without thousands of dollars in testing equipment.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project glass" id="neuron">
+        <div class="meta">
+          <span class="when">Nov 2025</span>
+          <ul class="chips"><li>MATLAB</li><li>Excel</li><li>Hodgkin-Huxley</li></ul>
+        </div>
+        <div>
+          <h3>Neuron simulation model</h3>
+          <p class="sub">Hodgkin-Huxley model of action potentials</p>
+          <ul>
+            <li>Used Microsoft Excel functions to simulate the Hodgkin-Huxley model of action potentials firing in a neuron.</li>
+            <li>Translated the Excel functions into MATLAB equations to simulate voltage graphs of neuron action potentials.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project glass" id="peer-mediation">
+        <div class="meta">
+          <span class="when">Sep 2024 – 2025</span>
+          <span>USC Interaction Lab, CURVE fellowship</span>
+          <ul class="chips"><li>MediaPipe</li><li>OpenFace</li><li>AffectToolbox</li><li>Blossom robots</li></ul>
+        </div>
+        <div>
+          <h3>Socially assistive robots for peer mediation</h3>
+          <p class="sub">Co-authored paper, AAAI 2025 Symposium on Child-AI Interaction</p>
+          <ul>
+            <li>Two Blossom robots acted as disputants in a scripted conflict while 3rd to 5th grade students served as peer mediators.</li>
+            <li>Quantified engagement of 16 participants from body posture and eye gaze, and tracked emotion trends with a valence-arousal-dominance model.</li>
+            <li>Presented findings at the 2025 CURVE Symposium.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project glass" id="track">
+        <div class="meta">
+          <span class="when">Aug 2026 – now</span>
+          <span>USC Track &amp; Field</span>
+          <ul class="chips"><li>Python</li><li>Excel</li><li>Stryd</li><li>1080 Motion</li></ul>
+        </div>
+        <div>
+          <h3>Sprint workout prediction and athlete reports</h3>
+          <p class="sub">Data analysis for NCAA champion women sprinters</p>
+          <ul>
+            <li>Regression model that predicts and outputs workouts and race progression pacing, built with coaches Quincy Watts and Karl Goodman.</li>
+            <li>Stryd sensor integration to visualize velocity, ground reaction force and 3D footpath across a gait cycle.</li>
+            <li>Performance reports from wearable and training-load data that flag recovery and running asymmetry risks.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project glass" id="asd">
+        <div class="meta">
+          <span class="when">Summer 2025</span>
+          <span>USC Interaction Lab</span>
+          <ul class="chips"><li>Python</li><li>OpenFace</li><li>MediaPipe</li></ul>
+        </div>
+        <div>
+          <h3>Disengagement in robot-led learning games</h3>
+          <p class="sub">Children with Autism Spectrum Disorder and socially assistive robots</p>
+          <ul>
+            <li>Annotated and predicted disengagement patterns for 18 child participants to help evaluate vision language models.</li>
+            <li>Wrote Python scripts studying how children's eye gaze shifted in response to robot feedback.</li>
+            <li>Wrote reproducible GitHub documentation for the lab's robots.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="earlier">
+      <h2 id="earlier">Earlier work</h2>
+      <div class="earlier">
+        <a href="https://uscinteractionlab.web.app/" target="_blank" rel="noopener">
+          <h3>USC Interaction Lab website</h3>
+          <p>Webmaster, 2024 – 2026. Firebase and web development.</p>
+        </a>
+        <a href="https://penamantek.github.io/eSDoc/" target="_blank" rel="noopener">
+          <img src="assets/eSHub.jpg" alt="eSilverslip Hub site" loading="lazy" />
+          <h3>eSilverslip Hub</h3>
+          <p>Docs and site for a hall-pass system sending 400+ automated emails a week.</p>
+        </a>
+        <a href="https://pearlacademysg.wixsite.com/home/" target="_blank" rel="noopener">
+          <img src="assets/pearlicon_website.jpg" alt="Pearl Academy website" loading="lazy" />
+          <h3>Pearl Academy website</h3>
+          <p>Site advertising tutoring services and volunteer opportunities.</p>
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/179-Wyq7l6bxNL6R-a97e5gW-A92Q09TANSydafSiUp8/edit?usp=sharing" target="_blank" rel="noopener">
+          <img src="assets/pad2icon.jpg" alt="Pearl Academy service hour tracker" loading="lazy" />
+          <h3>Pearl Academy hour tracker</h3>
+          <p>Google Sheets database tracking tutors' service hours.</p>
+        </a>
+        <a href="https://drive.google.com/file/d/1fUp19dMoAXH_ehc3kScTN7ByPF9j3rYp/view?usp=sharing" target="_blank" rel="noopener">
+          <img src="assets/ctresearch.jpg" alt="Caltech astrophysics research poster" loading="lazy" />
+          <h3>Caltech astrophysics research</h3>
+          <p>Spectral data reduction with PypeIt for the J0025 galaxy cluster merger.</p>
+        </a>
+        <div class="item">
+          <img src="assets/cha_ticon.jpg" alt="Cha. T website" loading="lazy" />
+          <h3>Cha. T website</h3>
+          <p>An earlier website build.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Kyla Penamante, Los Angeles</footer>
+</body>
+</html>

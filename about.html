@@ -1,60 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"  />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"  />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"  />
-    <title class="menu-title">KOPOD</title>
-    <link rel="stylesheet" href="styles.css"  />
-    <link rel="stylesheet" href="mediaqueries.css"  />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About | Kyla Penamante</title>
+  <meta name="description" content="About Kyla Penamante, Biomedical Engineering student at USC." />
+  <meta name="theme-color" content="#2a2119" />
+  <link rel="icon" href="assets/kyla.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
-    <nav id="desktop-nav">
-        <div class="logo"><a href="https://penamantek.github.io/kopod/">KOPOD</a></div>
-        <div>
-            <ul class="nav-links">
-                <li><a href="./portfolio.html">Portfolio</a></li>
-                <li><a href="./about.html">About</a></li>
-                <li><a href="./contact.html">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    <nav id="hamburger-nav">
-        <div class="logo"><a href="https://penamantek.github.io/kopod/">KOPOD</a></div>
-        <div class="hamburger-menu">
-            <div class="hamburger-icon" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="menu-links">
-                <li><a href="./portfolio.html" onclick="toggleMenu()">Portfolio</a></li>
-                <li><a href="./about.html" onclick="toggleMenu()">About</a></li>
-                <li><a href="./contact.html" onclick="toggleMenu()">Contact</a></li>
-            </div>
-        </div>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav glass" aria-label="Main">
+    <a class="nav-name" href="./">Kyla</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="assets/kyla-penamante-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
 
-    <section id="about-main">
-        <h1 class="about-head">what is KOPOD?</h1>
-        <p class="about-body">
-            KOPOD is the hub of content displaying Kyla Penamante’s past works and projects.
-            This website was developed to showcase Kyla’s digital skills and passion for creating impactful digital products.
-            With KOPOD, Kyla intends to promote people’s livelihoods and workflow efficiency by sharing her work and digital skills with others.
-        </p>
-        <br>
-        <br>
-        <br>
-        <h1 class="about-head">about kyla penamante</h1>
-        <p class="about-body">
-            Hi! I am a Computer Engineering & Computer Science undergrad at the University of Southern California. I enjoy seeing how I can make innovative, long-term impacts on others with any project I become involved in.
-            My detail-oriented approach to projects and my quick learning abilities allow me to maintain satisfaction among the students, clients, and staff I work with.
-            My past work has primarily focused on web development, automated database management, and robot development. Beyond my technical experience, I have an active personality and passion for assisting others with their needs.
-        </p>
+  <main class="page" id="main">
+    <section class="about-hero">
+      <div class="about-photo glass">
+        <img src="assets/kyla.jpg" alt="Kyla Penamante" width="560" height="560" />
+      </div>
+      <div>
+        <h1 class="name">Kyla Penamante</h1>
+        <p class="headline">Biomedical Engineering @ USC, biomechanics and biotechnology</p>
+        <div class="blurb">
+          <p>As a Biomedical Engineering student at USC with a background in sports science and years of experience serving in large, student-run cultural organizations, I am empowered by a people-centered perspective to make innovative, long-term impacts on others with any project I work on.</p>
+          <p>As much of my past experience has focused on biomechanics analysis, database management, robot development, and website creation, I bring a diverse technical background to all of my work. Coupled with my passions for sports and uplifting underserved communities, I am eager to use my technical experience alongside these passions to actively promote health/sports equity among people who need it most.</p>
+          <p>Feel free to reach out at <a href="mailto:penamant@usc.edu">penamant@usc.edu</a>!</p>
+        </div>
+      </div>
     </section>
 
-    <script src="script.js"></script>
+    <section class="section" aria-labelledby="exp">
+      <h2 id="exp">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <time>Aug 2026 – now</time>
+          <div>
+            <h3>Student Manager and Data Analyst</h3>
+            <p class="org">USC Track &amp; Field</p>
+            <p class="desc">Built a regression model in Python and Excel that predicts workouts for NCAA champion sprinters, working with coaches Quincy Watts and Karl Goodman. Run Stryd and 1080 Motion sessions and turn sensor data into recovery and asymmetry reports.</p>
+          </div>
+        </li>
+        <li>
+          <time>Jun 2026 – now</time>
+          <div>
+            <h3>Social Networking Chair and Cultural Chair</h3>
+            <p class="org">Kappa Psi Epsilon, Delta Chapter</p>
+          </div>
+        </li>
+        <li>
+          <time>Jun 2025 – now</time>
+          <div>
+            <h3>Director of Advocacy</h3>
+            <p class="org">Troy Philippines</p>
+            <p class="desc">Previously External Vice President and Treasurer intern. Organized Filo-Field Day with Filipino clubs from 20 Southern California colleges and helped track $10,000+ in fall 2025 revenue.</p>
+          </div>
+        </li>
+        <li>
+          <time>May 2025 – now</time>
+          <div>
+            <h3>Camera and Network Operator</h3>
+            <p class="org">DEN@Viterbi, USC</p>
+            <p class="desc">Run cameras, audio and streaming for graduate lectures and track 10+ simultaneous recordings in a shared status sheet.</p>
+          </div>
+        </li>
+        <li>
+          <time>Jan 2025 – now</time>
+          <div>
+            <h3>Strength and Conditioning Assistant, Brand Ambassador</h3>
+            <p class="org">Top Level Athletes, Alhambra</p>
+            <p class="desc">Plan and demonstrate powerlifting, Olympic lifting and plyometric workouts for 120+ high school, college and adult athletes.</p>
+          </div>
+        </li>
+        <li>
+          <time>Sep 2024 – Dec 2025</time>
+          <div>
+            <h3>Computational Engineering Research Fellow</h3>
+            <p class="org">USC Interaction Lab, CURVE</p>
+            <p class="desc">Measured posture and eye gaze with MediaPipe and OpenFace in socially assistive robot studies, and co-authored a paper accepted to the AAAI 2025 Symposium on Child-AI Interaction. Also served as the lab's webmaster.</p>
+          </div>
+        </li>
+        <li>
+          <time>2021 – 2024</time>
+          <div>
+            <h3>Before USC</h3>
+            <p class="org">Caltech, Gabrielino High School, Pearl Academy, CodeDay</p>
+            <p class="desc">Astrophysics research intern at Caltech, applied physics TA teaching Arduino, eSilverslip system developer, Pearl Academy tutor and technician, and CodeDay LA event organizer.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="skills">
+      <h2 id="skills">Skills and communities</h2>
+      <div class="skill-groups">
+        <div>
+          <h3>Biomechanics and sensors</h3>
+          <ul class="chips"><li>Stryd</li><li>1080 Motion</li><li>MediaPipe</li><li>OpenFace</li><li>Gait analysis</li><li>Motion data</li></ul>
+        </div>
+        <div>
+          <h3>Software and hardware</h3>
+          <ul class="chips"><li>Python</li><li>C++</li><li>JavaScript</li><li>Java</li><li>HTML/CSS</li><li>Flask</li><li>Firebase</li><li>SQL</li><li>MATLAB</li><li>KiCad</li><li>ESP32</li><li>MQTT</li><li>Embedded systems</li><li>Linux</li><li>GitHub</li></ul>
+        </div>
+        <div>
+          <h3>Organizations</h3>
+          <ul class="chips"><li>CURVE Scholar</li><li>ASBME</li><li>Kappa Psi Epsilon</li><li>Troy Philippines</li><li>USC Flag Runner</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Kyla Penamante, Los Angeles</footer>
 </body>
-
-
 </html>
