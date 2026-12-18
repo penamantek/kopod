@@ -205,7 +205,7 @@ p { margin: 0; }
 }
 .hero h1 {
   font-weight: 900;
-  font-size: clamp(4.4rem, 18vw, 16rem);
+  font-size: clamp(3.4rem, 11vw, 9.5rem);
   line-height: 0.92;
   letter-spacing: -0.005em;
   color: var(--bone);
