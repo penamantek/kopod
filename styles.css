@@ -3,8 +3,8 @@
    Materials: espresso ground, cognac leather, smoked glass, matcha light.
    Surfaces are flat colour + texture + real shadow; the only blended
    colour field is the drifting matcha/espresso marble in the hero.
-   Type: Big Shoulders Display (poster), Instrument Serif (one editorial
-   line per page), Geist (text).
+   Type: Instrument Serif everywhere it speaks (names, headings, cards),
+   Instrument Sans for small text, Libre Baskerville stamped on the cover.
    ============================================================ */
 
 :root {
@@ -27,9 +27,10 @@
   --glass-fill: rgba(20, 15, 10, 0.42);
   --glass-blur: blur(20px) saturate(140%);
 
-  --font-display: "Big Shoulders Display", "Avenir Next Condensed", system-ui, sans-serif;
+  /* one serif voice, from the hero line, plus its own sans for small text */
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-text: "Geist", "Avenir Next", system-ui, sans-serif;
+  --font-text: "Instrument Sans", "Avenir Next", system-ui, sans-serif;
 
   /* modular scale, ratio 1.25 */
   --step--1: 0.8rem;
@@ -92,9 +93,9 @@ a:hover { color: var(--cream); }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: 0.005em;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.005em;
   margin: 0;
 }
 
@@ -143,8 +144,9 @@ p { margin: 0; }
 .nav a:hover { color: var(--cream); background: rgba(238, 231, 216, 0.07); }
 .nav a[aria-current="page"] { color: var(--cream); background: rgba(238, 231, 216, 0.1); }
 .nav .nav-name {
-  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem;
-  letter-spacing: 0.02em; color: var(--cream);
+  font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; line-height: 1;
+  font-style: italic; padding-top: 0.32rem; padding-bottom: 0.38rem;
+  letter-spacing: 0; color: var(--cream);
 }
 @media (max-width: 420px) {
   .nav a { padding: 0.45rem 0.7rem; font-size: 0.84rem; }
@@ -202,10 +204,10 @@ p { margin: 0; }
   padding: 0 1rem;
 }
 .hero h1 {
-  font-weight: 800;
-  font-size: clamp(3.4rem, 11vw, 9.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.005em;
+  font-weight: 400;
+  font-size: clamp(4rem, 13vw, 11.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.025em;
   color: var(--cream);
 }
 .hero h1 span {
@@ -555,7 +557,10 @@ p { margin: 0; }
 }
 .panel-top .screen    { opacity: clamp(0, calc((var(--oT) - 0.55) * 3), 1); }
 .panel-bottom .screen { opacity: clamp(0, calc((var(--oB) - 0.55) * 3), 1); }
-.screen h2 { font-size: 1.35rem; }
+.screen h2 { font-size: 1.75rem; }
+.profile .name { font-size: 2.1rem; }
+.links .lbl { font-family: var(--font-serif); font-size: 1.2em; line-height: 1.15; }
+.links small { font-family: var(--font-text); font-size: 0.7em; margin-top: 0.15em; }
 .screen-title {
   display: flex; justify-content: space-between; align-items: baseline;
   color: var(--cream-dim);
@@ -640,7 +645,7 @@ p { margin: 0; }
   opacity: clamp(0, calc((var(--oT) - 0.45) * 3), 1);
 }
 .pockets .screen-title { grid-column: 1 / -1; padding: 0 0.2rem; }
-.pockets .screen-title h2 { color: var(--cream); font-size: 1.15rem; }
+.pockets .screen-title h2 { color: var(--cream); font-size: 1.5rem; font-style: italic; }
 
 /* each pocket is a leather slot: the back layer, stitched down both sides,
    with the front layer's rolled edge across the bottom. Lower slots sit in
@@ -704,26 +709,52 @@ p { margin: 0; }
 }
 .tucked:hover, .tucked:focus-visible { transform: translate(-50%, -4px) rotate(0deg); }
 
-/* credit card: flat colour, hairline edge, brass chip */
+/* credit card: flat colour, an engraved frame and line drawing, brass chip */
 .ccard {
+  --ink: rgba(238, 231, 216, 0.34);
   width: min(calc(100% - 14px), calc((var(--H) - 70px) * 1.586 * 0.95));
   aspect-ratio: 1.586;
   border-radius: 11px;
-  padding: 0.7rem 0.85rem;
-  color: #fbf5e8;
+  padding: 0.8rem 0.95rem 0.7rem;
+  color: #f3ecdc;
   overflow: hidden;
-  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   font-size: clamp(0.66rem, calc(var(--H) * 0.04), 0.8rem);
-  line-height: 1.25;
+  line-height: 1.3;
 }
+.ccard > :not(.motif) { position: relative; z-index: 1; }
+/* engraved frame, like the rules on a printed poster */
+.ccard::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--ink);
+  border-radius: 7px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.ccard .motif {
+  position: absolute;
+  right: 5%;
+  top: 7%;
+  width: 30%;
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ccard .motif .dot { fill: var(--ink); stroke: none; }
 .ccard .chip {
   width: 2.3em; height: 1.75em;
   border-radius: 0.35em;
-  background: #c9a86a;
-  box-shadow: inset 0 0 0 1px rgba(80, 55, 20, 0.35), inset 0 1px 0 rgba(255, 240, 200, 0.5);
-  margin-top: 0.3em;
+  background: #c4a265;
+  box-shadow: inset 0 0 0 1px rgba(80, 55, 20, 0.4);
+  margin-top: 0.15em;
 }
 .ccard .chip::after {
   content: ""; display: block; margin: 0.55em 0.35em 0;
@@ -731,22 +762,25 @@ p { margin: 0; }
   border-top: 1px solid rgba(80, 55, 20, 0.45);
   border-bottom: 1px solid rgba(80, 55, 20, 0.45);
 }
-.ccard h3 { font-size: 1.35em; margin-top: 0.5em; }
-.ccard .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5em; opacity: 0.9; }
-.ccard .row b { font-weight: 600; letter-spacing: 0.04em; }
-.ccard .brand { width: 2.2em; height: 1.35em; position: relative; flex: none; }
-.ccard .brand::before, .ccard .brand::after {
-  content: ""; position: absolute; top: 0; width: 1.35em; height: 1.35em; border-radius: 50%;
+.ccard h3 { font-size: 1.9em; line-height: 1; margin-top: 0.35em; letter-spacing: -0.01em; }
+.ccard h3 + span { margin-top: 0.2em; max-width: 62%; opacity: 0.85; }
+.ccard .row {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5em;
+  font-family: var(--font-serif); font-style: italic; font-size: 1.25em;
 }
-.ccard .brand::before { left: 0; background: rgba(255, 236, 200, 0.7); }
-.ccard .brand::after { right: 0; background: rgba(255, 255, 255, 0.35); }
-/* Meckanic brand purple */
-.ccard-violet { background: #554d80; }
-.ccard-espresso { background: #1f1610; }   /* black-coffee card */
-.ccard-tan { background: #e8dfca; color: #2a1d14; }   /* jasmine card */
-.ccard-tan { box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(60, 40, 20, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
-.ccard-tan .brand::before { background: rgba(122, 74, 44, 0.55); }
-.ccard-tan .brand::after { background: rgba(86, 99, 58, 0.5); }
+.ccard .row b { font-weight: 400; }
+/* a small star, like the stud on the clasp */
+.ccard .brand {
+  width: 1.1em; height: 1.1em; flex: none; margin-bottom: 0.15em;
+  background: #c4a265;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+/* Meckanic purple, muted to sit with the leather */
+.ccard-violet { background: #4d4470; }
+.ccard-espresso { background: #1d1510; --ink: rgba(196, 162, 101, 0.5); }   /* black-coffee card, brass engraving */
+.ccard-tan { background: #e6ddc7; color: #2a1d14; --ink: rgba(70, 83, 45, 0.45); }   /* jasmine card, moss engraving */
+.ccard-tan { box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(60, 40, 20, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.ccard-tan .brand { background: #56633a; }
 
 /* links: smoked glass tiles */
 .links-wrap { display: grid; grid-template-rows: auto 1fr; gap: 0.7rem; height: 100%; }
@@ -802,7 +836,7 @@ p { margin: 0; }
   transition: border-color 0.2s ease;
 }
 .after a.tile:hover { border-color: var(--matcha-line); }
-.after .tile h2 { font-size: var(--step-2); }
+.after .tile h2 { font-size: var(--step-3); }
 .after .tile p { color: var(--cream-dim); margin-top: 0.4rem; max-width: 34ch; }
 @media (max-width: 640px) { .after { grid-template-columns: 1fr; } }
 
@@ -825,6 +859,7 @@ p { margin: 0; }
   .pockets { grid-template-columns: 1fr; grid-template-rows: auto repeat(3, minmax(0, 1fr)); row-gap: 0; }
   .pockets .screen-title { padding-bottom: 0.45rem; }
   .ccard { width: min(92%, calc((var(--H) - 60px) / 3 * 1.586 * 0.95)); font-size: 0.72rem; }
+  .ccard h3 { font-size: 1.75em; }
   .links { grid-template-columns: 1fr; align-content: start; }
 }
 
@@ -860,7 +895,7 @@ html { overflow-x: clip; }
   to   { background-position: 60% 40%; }
 }
 .page-head { max-width: 44rem; }
-.page-head h1 { font-size: var(--step-4); }
+.page-head h1 { font-size: clamp(3rem, 7vw, 5rem); }
 .page-head p {
   font-family: var(--font-serif); font-style: italic;
   color: var(--sage); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.25;
@@ -869,7 +904,7 @@ html { overflow-x: clip; }
 
 .section { margin-top: 5rem; }
 .section > h2 {
-  font-size: var(--step-3);
+  font-size: var(--step-4);
   margin-bottom: 1.75rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--hair);
@@ -884,7 +919,7 @@ html { overflow-x: clip; }
 }
 .about-photo { border-radius: 26px; padding: 8px; }
 .about-photo img { border-radius: 19px; aspect-ratio: 1; object-fit: cover; width: 100%; }
-.about-hero h1 { font-size: var(--step-4); }
+.about-hero h1 { font-size: clamp(3rem, 7vw, 5rem); }
 .about-hero .headline {
   font-family: var(--font-serif); font-style: italic;
   color: var(--sage); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.25; margin-top: 0.5rem;
@@ -914,7 +949,7 @@ html { overflow-x: clip; }
   background: var(--espresso); border: 1.5px solid var(--matcha);
 }
 .timeline time { color: var(--cream-faint); font-size: 0.88rem; padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
-.timeline h3 { font-size: var(--step-1); }
+.timeline h3 { font-size: var(--step-2); }
 .timeline .org { color: var(--sage); font-size: 0.95rem; margin-top: 0.15rem; }
 .timeline p.desc { color: var(--cream-dim); margin-top: 0.45rem; max-width: 62ch; }
 @media (max-width: 600px) {
@@ -924,7 +959,7 @@ html { overflow-x: clip; }
 }
 
 .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.75rem 2.5rem; }
-.skill-groups h3 { font-size: var(--step-0); font-family: var(--font-text); font-weight: 500; color: var(--cream); margin-bottom: 0.7rem; }
+.skill-groups h3 { font-size: var(--step-1); font-style: italic; color: var(--cream); margin-bottom: 0.7rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
 .chips li {
   padding: 0.26rem 0.7rem; border-radius: 999px;
@@ -946,8 +981,8 @@ html { overflow-x: clip; }
 }
 .project:hover { border-color: var(--hair-strong); }
 .project .meta { color: var(--cream-faint); font-size: 0.9rem; display: grid; gap: 0.75rem; align-content: start; }
-.project .meta .when { color: var(--matcha); font-weight: 500; font-variant-numeric: tabular-nums; }
-.project h3 { font-size: var(--step-2); }
+.project .meta .when { color: var(--matcha); font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.project h3 { font-size: var(--step-3); }
 .project .sub { color: var(--sage); margin-top: 0.3rem; }
 .project ul:not(.chips) { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--cream-dim); display: grid; gap: 0.45rem; max-width: 64ch; }
 .project ul:not(.chips) li::marker { color: var(--matcha); }
@@ -968,7 +1003,7 @@ html { overflow-x: clip; }
   transition: transform 0.3s var(--ease-out), filter 0.3s ease, border-color 0.3s ease;
 }
 .earlier a:hover img { transform: translateY(-3px); filter: none; border-color: var(--matcha-line); }
-.earlier h3 { font-size: var(--step-1); margin-top: 0.8rem; }
+.earlier h3 { font-size: var(--step-2); margin-top: 0.8rem; }
 .earlier p { color: var(--cream-dim); font-size: 0.92rem; margin-top: 0.25rem; }
 
 /* ---------- reduced motion ---------- */
